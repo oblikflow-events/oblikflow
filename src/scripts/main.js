@@ -269,12 +269,9 @@ function openTariff(id) {
     const modalContent = document.getElementById('tariffModalContent');
     const modalBody    = document.getElementById('tariffModalBody');
 
-    const isDesktop = window.matchMedia('(min-width: 769px)').matches;
-    if (isDesktop) {
-        modalContent.classList.toggle('modal--fullbg', id === 'dmp');
-    } else {
-        modalContent.classList.add('modal--fullbg');
-    }
+    modalContent.classList.add('modal--fullbg');
+
+    modalContent.classList.remove('modal--photo');
 
     modal.classList.add('open');
     openPopup();
@@ -283,6 +280,12 @@ function openTariff(id) {
         modalContent.scrollTop = 0;
         modalBody.scrollTop    = 0;
         initCloseFade(modalContent.querySelector('.tariff-modal-close'));
+        // Add photo class after first painted frame so opacity transition plays from 0
+        if (!data.video) {
+            requestAnimationFrame(() => {
+                modalContent.classList.add('modal--photo');
+            });
+        }
     });
 
     calcTotal();

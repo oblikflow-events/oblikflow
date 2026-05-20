@@ -301,16 +301,28 @@ nav a:hover::after { width: 100%; }
 .tariff-modal-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10,22,40,0.9); backdrop-filter: blur(10px); }
 .tariff-modal-content { position: relative; z-index: 1; background: var(--ocean-medium); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; width: 90%; max-width: 860px; max-height: 90vh; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; }
 .tariff-modal-title { position: relative; width: 100%; text-align: center; font-size: 36px; padding: var(--spacing-2xl) var(--spacing-xl) var(--spacing-sm); letter-spacing: 0.08em; z-index: 2; text-shadow: 0 2px 24px rgba(0,0,0,0.9); }
-.tariff-modal-close { position: absolute; top: 16px; right: 16px; background: transparent; border: none; color: white; width: 36px; height: 36px; border-radius: 0; cursor: pointer; font-size: 16px; z-index: 10; opacity: 0.7; transition: opacity 0.5s ease !important; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 5px; padding: 0; }
+.tariff-close-sticky-wrap { position: sticky; top: 0; height: 0; z-index: 20; pointer-events: none; }
+.tariff-modal-close { position: absolute; top: 16px; right: 16px; background: transparent; border: none; color: white; width: 36px; height: 36px; border-radius: 0; cursor: pointer; font-size: 16px; z-index: 10; opacity: 0.7; transition: opacity 0.5s ease !important; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 5px; padding: 0; pointer-events: auto; }
 .tariff-modal-close.hidden-close { opacity: 0; pointer-events: none; }
 .tariff-modal-image { border-radius: 24px 0 0 24px; overflow: hidden; display: flex; align-items: stretch; min-height: 480px; position: relative; }
 .tariff-modal-image::after { content: ''; position: absolute; top: 0; right: 0; width: 60%; height: 100%; background: linear-gradient(to right, transparent, var(--ocean-medium)); pointer-events: none; }
 .tariff-modal-placeholder { width: 100%; min-height: 480px; background: linear-gradient(180deg, var(--ocean-light) 0%, var(--turquoise) 100%); }
 .tariff-modal-image img { width: 100%; height: 100%; min-height: 480px; object-fit: cover; object-position: center top; display: block; }
-.tariff-modal-content.modal--fullbg { display: block; position: relative; overflow: hidden; background: var(--ocean-deep); max-height: 90vh; }
+.tariff-modal-content.modal--fullbg { display: block; position: relative; overflow-y: auto; background: var(--ocean-deep); max-height: 90vh; }
 .tariff-modal-content.modal--fullbg .tariff-modal-image { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 24px; min-height: 100%; }
 .tariff-modal-content.modal--fullbg .tariff-modal-image::after { width: 100%; height: 60%; top: auto; bottom: 0; background: linear-gradient(to top, var(--ocean-deep) 0%, transparent 100%); right: auto; left: 0; }
 .tariff-modal-content.modal--fullbg .tariff-modal-body { position: relative; z-index: 2; background: transparent; padding-top: 38vh; }
+/* Photo blur overlay for Мокрый борт / Приват */
+.tariff-photo-overlay {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    background: rgba(10, 22, 40, 0.45);
+    opacity: 0;
+    transition: opacity 2s ease-in-out;
+}
+.tariff-modal-content.modal--photo .tariff-photo-overlay { opacity: 1; }
+
 .tariff-modal-body { padding: var(--spacing-xl); overflow-y: auto; }
 .tariff-modal-desc { font-size: 14px; color: var(--white-70); line-height: 1.6; margin: 0; }
 .tariff-modal-for-whom { font-size: 14px; color: var(--white-90); line-height: 1.6; margin: 0; }
