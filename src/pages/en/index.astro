@@ -1,0 +1,66 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Preloader from '../../components/Preloader.astro';
+import Header from '../../components/Header.astro';
+import Hero from '../../components/Hero.astro';
+import Capabilities from '../../components/Capabilities.astro';
+import AllInclusive from '../../components/AllInclusive.astro';
+import Tariffs from '../../components/Tariffs.astro';
+import Cases from '../../components/Cases.astro';
+import Process from '../../components/Process.astro';
+import Guarantees from '../../components/Guarantees.astro';
+import CTA from '../../components/CTA.astro';
+import PersonalCalc from '../../components/PersonalCalc.astro';
+import FooterAndModals from '../../components/FooterAndModals.astro';
+
+import mainJs from '../../scripts/main.js?raw';
+import dpJs   from '../../scripts/datepicker.js?raw';
+
+import { getImage } from 'astro:assets';
+import moboBg from '../../assets/images/packs/mobo_bg.JPG';
+import sptBg from '../../assets/images/packs/quick_img_d2ab6821-00a.png';
+
+const optimizedMoboBg = await getImage({ src: moboBg, format: 'webp' });
+const optimizedSptBg = await getImage({ src: sptBg, format: 'webp' });
+
+import '../../styles/global.css';
+---
+
+<Layout
+    title="OBLIK — Yacht Events in Sochi | Corporate, VIP & Private Yacht Parties"
+    description="Exclusive yacht events in Sochi — corporate parties, VIP receptions, private celebrations and weddings on water. Full turnkey service: catering, live music, transfer. Absolute privacy."
+    lang="en"
+    canonical="https://oblikflow.ru/en/"
+>
+    <Preloader />
+    <Header lang="en" />
+    <Hero lang="en" />
+    <Capabilities lang="en" />
+    <AllInclusive lang="en" />
+    <Tariffs lang="en" />
+    <Cases lang="en" />
+    <Process lang="en" />
+    <Guarantees lang="en" />
+    <CTA lang="en" />
+    <PersonalCalc lang="en" />
+    <FooterAndModals lang="en" />
+
+    <style is:global>
+        body.popup-open {
+            position: fixed;
+            left: 0; right: 0;
+            top: var(--scroll-y, 0px);
+            overflow: hidden;
+        }
+    </style>
+
+    <script is:inline define:vars={{ moboBgSrc: optimizedMoboBg.src, sptBgSrc: optimizedSptBg.src }}>
+        window.optimizedTariffImages = {
+            mobo: moboBgSrc,
+            spt: sptBgSrc
+        };
+    </script>
+    <script is:inline set:html={dpJs} />
+    <script is:inline set:html={mainJs} />
+</Layout>
+

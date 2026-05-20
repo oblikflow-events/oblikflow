@@ -1,0 +1,29 @@
+---
+// src/components/Process.astro
+const { lang = 'ru' } = Astro.props;
+const isEn = lang === 'en';
+
+const steps = [
+    { num: 1, titleRu: 'Знакомство',    titleEn: 'Introduction',   descRu: 'Обсуждаем ваши пожелания в удобном формате',     descEn: 'We discuss your wishes in a convenient format' },
+    { num: 2, titleRu: 'Концепция',     titleEn: 'Concept',        descRu: 'Создаем уникальное предложение за 24 часа',       descEn: 'We create a unique proposal within 24 hours' },
+    { num: 3, titleRu: 'Согласование',  titleEn: 'Approval',       descRu: 'Утверждаем каждую деталь вашего события',         descEn: 'We confirm every detail of your event' },
+    { num: 4, titleRu: 'Реализация',    titleEn: 'Delivery',       descRu: 'Вы наслаждаетесь праздником, мы - работаем',      descEn: 'You enjoy the event, we handle the rest' },
+];
+---
+
+<section class="process" id="process">
+    <div class="container">
+        <h2>{isEn ? 'Simple steps to a perfect event' : 'Простые шаги к идеальному событию'}</h2>
+        <div class="process-steps">
+            {steps.map(s => (
+                <div class="process-step">
+                    <div class="step-number">{s.num}</div>
+                    <div class="step-content">
+                        <h3>{isEn ? s.titleEn : s.titleRu}</h3>
+                        <p>{isEn ? s.descEn : s.descRu}</p>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>

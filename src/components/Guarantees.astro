@@ -1,0 +1,37 @@
+---
+// src/components/Guarantees.astro
+const { lang = 'ru' } = Astro.props;
+const isEn = lang === 'en';
+
+const items = [
+    {
+        titleRu: 'Безопасность', titleEn: 'Safety',
+        descRu: 'Лицензированные суда. Опытные капитаны. Полное страхование всех гостей.',
+        descEn: 'Licensed vessels. Experienced captains. Full insurance for all guests.',
+    },
+    {
+        titleRu: 'Конфиденциальность', titleEn: 'Confidentiality',
+        descRu: 'Подписание NDA. Никаких фото без вашего разрешения. Проверенный персонал.',
+        descEn: 'NDA signing. No photos without your permission. Vetted staff.',
+    },
+    {
+        titleRu: 'Качество', titleEn: 'Quality',
+        descRu: 'Личный контроль организатора. Только проверенные подрядчики. План Б для любой ситуации.',
+        descEn: 'Personal oversight by the organiser. Only trusted contractors. Plan B for any situation.',
+    },
+];
+---
+
+<section class="guarantees" id="guarantees">
+    <div class="container">
+        <h2>{isEn ? 'Your peace of mind is our priority' : 'Ваше спокойствие - наш приоритет'}</h2>
+        <div class="guarantees-grid">
+            {items.map(item => (
+                <div class="guarantee-item">
+                    <h3 class="guarantee-title">{isEn ? item.titleEn : item.titleRu}</h3>
+                    <p class="guarantee-desc">{isEn ? item.descEn : item.descRu}</p>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>

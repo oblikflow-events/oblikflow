@@ -1,0 +1,40 @@
+---
+// src/components/Capabilities.astro
+import { Image } from 'astro:assets';
+import vipImg from '../assets/images/vip.jpg';
+import piratkaImg from '../assets/images/piratka.jpg';
+import corpImg from '../assets/images/corp800x600.jpg';
+import bussinesImg from '../assets/images/bussines.jpg';
+import familyImg from '../assets/images/family.jpg';
+import weddingImg from '../assets/images/wedding.jpg';
+
+const { lang = 'ru' } = Astro.props;
+const isEn = lang === 'en';
+
+const cards = [
+    { img: vipImg,            alt: isEn ? 'VIP reception' : 'VIP-приём',             titleRu: 'VIP-приём',            titleEn: 'VIP Reception',       descRu: 'Встречи на высшем уровне с безупречным сервисом',   descEn: 'Top-tier gatherings with impeccable service' },
+    { img: piratkaImg,        alt: isEn ? 'Themed party' : 'Вечеринка в пиратском стиле', titleRu: 'Тематическая вечеринка', titleEn: 'Themed Party',     descRu: 'Стилизованный сюжет праздника',                      descEn: 'A fully styled themed celebration' },
+    { img: corpImg,    alt: isEn ? 'Corporate event on yacht' : 'Корпоративы на яхте', titleRu: 'Корпоративы',    titleEn: 'Corporate Events',    descRu: 'Новый тип отдыха для вашей команды',                descEn: 'A new kind of team experience' },
+    { img: bussinesImg,       alt: isEn ? 'Business meetings' : 'Деловые встречи',    titleRu: 'Деловые встречи',      titleEn: 'Business Meetings',   descRu: 'Переговоры в неформальной обстановке',              descEn: 'Negotiations in an informal setting' },
+    { img: familyImg,         alt: isEn ? 'Family celebrations' : 'Семейные праздники', titleRu: 'Семейные праздники',  titleEn: 'Family Celebrations', descRu: 'Теплые моменты в кругу близких людей',              descEn: 'Warm moments with loved ones' },
+    { img: weddingImg,        alt: isEn ? 'Weddings on yacht' : 'Свадьбы на яхте',    titleRu: 'Свабы',              titleEn: 'Weddings',            descRu: 'Романтическая церемония с видом на закат',          descEn: 'A romantic ceremony with a sunset view' },
+];
+---
+
+<section class="capabilities" id="capabilities">
+    <div class="container">
+        <h2>{isEn ? 'Services' : 'Возможности'}</h2>
+        <div class="capabilities-grid">
+            {cards.map(card => (
+                <div class="capabilities-card">
+                    <Image src={card.img} alt={card.alt} />
+                    <div class="capabilities-content">
+                        <h3 class="capabilities-title">{isEn ? card.titleEn : card.titleRu}</h3>
+                        <p class="capabilities-desc">{isEn ? card.descEn : card.descRu}</p>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
+

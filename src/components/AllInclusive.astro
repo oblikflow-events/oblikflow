@@ -1,0 +1,33 @@
+---
+// src/components/AllInclusive.astro
+const { lang = 'ru' } = Astro.props;
+const isEn = lang === 'en';
+
+const features = [
+    { icon: '/forclients/oblikflow/assets/icons/yacht.svg',        altRu: 'Иконка яхты',      altEn: 'Yacht icon',          textRu: 'Подбор идеальной яхты под ваше мероприятие',     textEn: 'Finding the perfect yacht for your event' },
+    { icon: '/forclients/oblikflow/assets/icons/food.svg',         altRu: 'Иконка еды',       altEn: 'Food icon',           textRu: 'Изысканное меню от лучших шеф-поваров',          textEn: 'Exquisite menus from top chefs' },
+    { icon: '/forclients/oblikflow/assets/icons/music.svg',        altRu: 'Иконка музыки',    altEn: 'Music icon',          textRu: 'Музыкальное сопровождение любого формата',       textEn: 'Music for any format' },
+    { icon: '/forclients/oblikflow/assets/icons/entertaiment.svg', altRu: 'Иконка воды',      altEn: 'Entertainment icon',  textRu: 'Водные развлечения и активности',                textEn: 'Water entertainment & activities' },
+    { icon: '/forclients/oblikflow/assets/icons/drink.svg',        altRu: 'Иконка напитка',   altEn: 'Drink icon',          textRu: 'Премиальный бар и сомелье',                      textEn: 'Premium bar & sommelier' },
+    { icon: '/forclients/oblikflow/assets/icons/transfer.svg',     altRu: 'Иконка трансфера', altEn: 'Transfer icon',       textRu: 'Трансфер любого класса',                         textEn: 'Transfer of any class' },
+    { icon: '/forclients/oblikflow/assets/icons/confidencial.svg', altRu: 'Иконка безопасности', altEn: 'Confidentiality icon', textRu: 'Полная конфиденциальность и безопасность',   textEn: 'Full confidentiality & security' },
+    { icon: '/forclients/oblikflow/assets/icons/camera.svg',       altRu: 'Иконка камеры',    altEn: 'Camera icon',         textRu: 'Профессиональная фото и видеосъемка',            textEn: 'Professional photo & video' },
+    { icon: '/forclients/oblikflow/assets/icons/decor.svg',        altRu: 'Иконка декора',    altEn: 'Decor icon',          textRu: 'Декор и флористика',                             textEn: 'Decor & floristry' },
+];
+---
+
+<section class="all-inclusive">
+    <div class="container">
+        <h2>{isEn ? 'You bring the occasion. We handle everything else.' : 'Вы придумываете повод. Мы - всё остальное'}</h2>
+        <div class="features-grid">
+            {features.map(f => (
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <img src={f.icon} alt={isEn ? f.altEn : f.altRu}>
+                    </div>
+                    <p class="feature-text">{isEn ? f.textEn : f.textRu}</p>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>

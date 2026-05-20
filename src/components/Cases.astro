@@ -1,0 +1,46 @@
+---
+// src/components/Cases.astro
+const { lang = 'ru' } = Astro.props;
+const isEn = lang === 'en';
+
+const cases = [
+    {
+        src: '/forclients/oblikflow/assets/videos/yacht-party-shot.mp4',
+        featureRu: 'Ярчайший фрагмент жизни в гуще эстетики',
+        featureEn: 'The brightest fragment of life in the heart of aesthetics',
+        descRu: '7-дневный пати-трип. 26 человек, музыка, пена и кураж',
+        descEn: '7-day party trip. 26 people, music, foam and flair',
+    },
+    {
+        src: '/forclients/oblikflow/assets/videos/BD-shot.mp4',
+        featureRu: 'Индивидуальный формат праздника',
+        featureEn: 'A custom birthday celebration format',
+        descRu: 'Собрана тематика дня рождения, подобраны артисты и меню',
+        descEn: 'Birthday theme crafted, performers and menu curated',
+    },
+    {
+        src: '/forclients/oblikflow/assets/videos/MP-sellers-shot.mp4',
+        featureRu: 'Маркетплейс предприниматели делятся опытом',
+        featureEn: 'Marketplace entrepreneurs sharing their experience',
+        descRu: 'Организована конференция на 200+ человек',
+        descEn: 'Conference organised for 200+ guests',
+    },
+];
+---
+
+<section class="cases" id="cases">
+    <div class="container">
+        <h2>{isEn ? 'Trust is earned through actions' : 'Доверие заслуживается делами'}</h2>
+        <div class="cases-slider">
+            {cases.map(c => (
+                <div class="case-card">
+                    <video muted loop playsinline class="case-video lazy-video" data-src={c.src}></video>
+                    <div class="case-content">
+                        <p class="case-feature">{isEn ? c.featureEn : c.featureRu}</p>
+                        <p class="case-desc">{isEn ? c.descEn : c.descRu}</p>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>

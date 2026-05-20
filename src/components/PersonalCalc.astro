@@ -1,0 +1,136 @@
+---
+// src/components/PersonalCalc.astro
+const { lang = 'ru' } = Astro.props;
+const isEn = lang === 'en';
+
+const hoursRu = ['2 часа','3 часа','4 часа','5 часов','6 часов','7 часов','8 часов','9 часов','10 часов','11 часов','12 часов','1 сутки','2 суток','3 суток','4 суток','5 суток','6 суток','7 суток','8 суток','9 суток','10 суток'];
+const hoursEn = ['2 hours','3 hours','4 hours','5 hours','6 hours','7 hours','8 hours','9 hours','10 hours','11 hours','12 hours','1 day','2 days','3 days','4 days','5 days','6 days','7 days','8 days','9 days','10 days'];
+const hoursVals = [2,3,4,5,6,7,8,9,10,11,12,24,48,72,96,120,144,168,192,216,240];
+
+const optionsRu = ['Разработка концепции','Составление меню','Диджей','Ведущий','Кальян','Декор','Живая музыка','Гоу-гоу танцовщицы','Гидроциклы','Сибоб','Сап-доски','Флайборд','Массаж','Фотограф','Видеосъёмка','Доставка цветов','Охрана','Трансфер'];
+const optionsEn = ['Concept development','Menu planning','DJ','MC / Host','Hookah','Decor','Live music','Go-Go dancers','Jet skis','SeaBob','SUP boards','Flyboard','Massage','Photographer','Videographer','Flower delivery','Security','Transfer'];
+const hours = isEn ? hoursEn : hoursRu;
+const options = isEn ? optionsEn : optionsRu;
+---
+
+<!-- Personal Calc Popup -->
+<div class="personal-calc-popup" id="personalCalcPopup">
+    <div class="personal-calc-popup-overlay" onclick="closePersonalCalc()"></div>
+    <div class="personal-calc-popup-content">
+        <button class="tariff-modal-close" onclick="closePersonalCalc()">
+            <span style="display:block;width:16px;height:1px;background:white;transform:rotate(45deg) translate(3px,3px);border-radius:2px;"></span>
+            <span style="display:block;width:16px;height:1px;background:white;transform:rotate(-45deg) translate(3px,-3px);border-radius:2px;"></span>
+        </button>
+        <h3>{isEn ? 'Personal quote' : 'Персональный расчёт'}</h3>
+
+        <!-- Date picker -->
+        <div class="pc-field">
+            <div class="pc-date-label-row">
+                <label id="pcDateLabel">{isEn ? 'Event date' : 'Дата мероприятия'}</label>
+                <span class="dp-date-hint" id="dpDateHint">{isEn ? 'Please select a date' : 'Укажите дату'}</span>
+            </div>
+            <div class="dp-trigger" id="dpTrigger" onclick="dpOpen()" tabindex="0" role="button" aria-haspopup="true">
+                <span class="dp-trigger-text" id="dpTriggerText">{isEn ? 'dd.mm.yyyy' : 'дд.мм.гггг'}</span>
+                <svg class="dp-trigger-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="3" y="4" width="18" height="18" rx="3"/>
+                    <path d="M16 2v4M8 2v4M3 10h18"/>
+                </svg>
+            </div>
+            <input type="hidden" id="pcDate" value="">
+            <div class="dp-popup" id="dpPopup" role="dialog" aria-label={isEn ? 'Date selection' : 'Выбор даты'}>
+                <div class="dp-header">
+                    <button class="dp-nav" id="dpPrev" onclick="dpChangeMonth(-1)" aria-label={isEn ? 'Previous month' : 'Предыдущий месяц'}>&#8249;</button>
+                    <span class="dp-month-label" id="dpMonthLabel"></span>
+                    <button class="dp-nav" id="dpNext" onclick="dpChangeMonth(1)" aria-label={isEn ? 'Next month' : 'Следующий месяц'}>&#8250;</button>
+                </div>
+                <div class="dp-weekdays" id="dpWeekdays"></div>
+                <div class="dp-grid" id="dpGrid"></div>
+                <div class="dp-footer">
+                    <button class="dp-clear" id="dpClearBtn" onclick="dpClear()">{isEn ? 'Clear' : 'Очистить'}</button>
+                    <button class="dp-today" id="dpTodayBtn" onclick="dpGoToday()">{isEn ? 'Today' : 'Сегодня'}</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="pc-row">
+            <div class="pc-field">
+                <label>{isEn ? 'Number of guests' : 'Количество гостей'}</label>
+                <div class="calc-counter" style="border-radius:12px; padding:10px 16px;">
+                    <button onclick="pcChangeGuests(-1)">−</button>
+                    <span id="pcGuestCount">2</span>
+                    <button onclick="pcChangeGuests(1)">+</button>
+                </div>
+            </div>
+            <div class="pc-field">
+                <label>{isEn ? 'Hours / days' : 'Количество часов / суток'}</label>
+                <select id="pcHours">
+                    {hours.map((h, i) => (
+                        <option value={hoursVals[i]}>{h}</option>
+                    ))}
+                </select>
+            </div>
+        </div>
+
+        <div class="pc-field">
+            <label>{isEn ? 'Options' : 'Опции'}</label>
+            <div class="pc-options-grid">
+                {options.map(opt => (
+                    <label class="pc-option-item">
+                        <input type="checkbox" value={opt}> {opt}
+                    </label>
+                ))}
+            </div>
+        </div>
+
+        <p class="pc-tagline">{isEn ? 'We will find the perfect yacht for you' : 'Подберём Вам яхту под запрос'}</p>
+
+        <button class="btn-glass btn-wide" id="pcOrderBtn" onclick="pcOrderClick()" style="margin-bottom: 16px;">
+            {isEn ? 'Proceed to contact' : 'Оставить заявку'}
+        </button>
+
+        <p class="legal-text">
+            {isEn ? 'By submitting you agree to our ' : 'Нажимая кнопку, вы соглашаетесь с '}
+            <a href="javascript:void(0)" class="legal-link" onclick="openPrivacy()">
+                {isEn ? 'personal data processing policy' : 'политикой обработки персональных данных'}
+            </a>
+            {isEn ? '.' : ' в соответствии с Федеральным законом №152-ФЗ.'}
+        </p>
+    </div>
+</div>
+
+<!-- Contact Sub-Popup -->
+<div class="contact-popup" id="contactPopup">
+    <div class="contact-popup-overlay" onclick="closeContactPopup()"></div>
+    <div class="contact-popup-content">
+        <button class="tariff-modal-close" onclick="closeContactPopup()">
+            <span style="display:block;width:16px;height:1px;background:white;transform:rotate(45deg) translate(3px,3px);border-radius:2px;"></span>
+            <span style="display:block;width:16px;height:1px;background:white;transform:rotate(-45deg) translate(3px,-3px);border-radius:2px;"></span>
+        </button>
+        <h4>{isEn ? 'How would you like to be contacted?' : 'Как Вам будет удобно связаться?'}</h4>
+        <div class="request-field">
+            <input type="text" id="pcName" placeholder={isEn ? 'Your name' : 'Ваше имя'} oninput="checkContactForm()">
+        </div>
+        <div class="request-field">
+            <select id="pcChannel" onchange="updatePcContactField()">
+                <option value="">{isEn ? 'Contact method' : 'Способ связи'}</option>
+                <option value="telegram">Telegram</option>
+                <option value="whatsapp">WhatsApp</option>
+                <option value="max">Макс</option>
+                <option value="phone">{isEn ? 'Phone number' : 'Номер телефона'}</option>
+            </select>
+        </div>
+        <div class="request-field" id="pcContactFieldWrap" style="display:none;">
+            <input type="text" id="pcContact" placeholder="" oninput="checkContactForm()">
+        </div>
+        <button class="btn-primary" id="pcSubmit" onclick="submitPersonalCalc()" disabled style="width:100%; margin-top:8px;">
+            {isEn ? 'Send' : 'Отправить'}
+        </button>
+        <p class="legal-text">
+            {isEn ? 'By submitting you agree to our ' : 'Отправляя форму, вы соглашаетесь с '}
+            <a href="javascript:void(0)" class="legal-link" onclick="openPrivacy()">
+                {isEn ? 'personal data processing policy' : 'политикой обработки персональных данных'}
+            </a>
+            {isEn ? '.' : ' в соответствии с Федеральным законом №152-ФЗ.'}
+        </p>
+    </div>
+</div>

@@ -1,0 +1,108 @@
+---
+// src/components/Hero.astro
+const { lang = 'ru' } = Astro.props;
+const isEn = lang === 'en';
+---
+
+<section class="hero">
+    <!-- Видео фон для десктопа -->
+    <video autoplay muted loop playsinline preload="metadata" class="hero-video desktop" id="heroVideoDesktop">
+        <source src="/forclients/oblikflow/assets/videos/hero-shot-desktop.mp4" type="video/mp4">
+        {isEn ? 'Your browser does not support video.' : 'Ваш браузер не поддерживает видео.'}
+    </video>
+
+    <!-- Видео фон для мобильной версии -->
+    <video autoplay muted loop playsinline preload="none" class="hero-video mobile" id="heroVideoMobile">
+        <source src="/forclients/oblikflow/assets/videos/hero-shot-mobile.mp4" type="video/mp4">
+        {isEn ? 'Your browser does not support video.' : 'Ваш браузер не поддерживает видео.'}
+    </video>
+
+    <div class="container">
+        <div class="hero-content">
+            {isEn ? (
+                <h1>
+                    <span>Your event</span>
+                    <span>on a yacht in Sochi</span>
+                    <span>Absolute privacy</span>
+                </h1>
+            ) : (
+                <h1>
+                    <span>Ваше мероприятие</span>
+                    <span>на яхте в Сочи</span>
+                    <span>Абсолютная приватность</span>
+                </h1>
+            )}
+            <p class="hero-subtitle">
+                {isEn
+                    ? 'Exclusive yacht events in Sochi — corporate parties, VIP receptions, private celebrations and weddings on water. Impeccable service for those who value privacy and perfection.'
+                    : 'Организация эксклюзивных мероприятий на яхтах в Сочи — корпоративы, VIP-приёмы, приватные вечеринки и свадьбы на воде. Безупречный сервис для тех, кто ценит приватность и совершенство.'
+                }
+            </p>
+            <div class="btn-wide-wrap">
+                <span class="btn-tooltip">{isEn ? 'We respond within 30 minutes' : 'Ответим в течение 30 минут'}</span>
+                <button class="btn-glass btn-wide" onclick="openPersonalCalc()">
+                    <span class="btn-wide-text">{isEn ? 'Request a personal quote' : 'Запросить персональный расчёт'}</span>
+                    <!-- 30-min clock icon -->
+                    <svg class="btn-timer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <circle cx="32" cy="32" r="28" stroke="rgba(255,255,255,0.2)" stroke-width="2.5" stroke-dasharray="87.96 87.96" stroke-dashoffset="0" stroke-linecap="butt" transform="rotate(90 32 32)"/>
+                        <circle cx="32" cy="32" r="28" stroke="#5DADE2" stroke-width="2.5" stroke-dasharray="87.96 87.96" stroke-dashoffset="0" stroke-linecap="butt" transform="rotate(-90 32 32)"/>
+                        <g stroke="#5DADE2" stroke-linecap="round">
+                            <line x1="32" y1="5" x2="32" y2="10" stroke-width="2"/>
+                            <line x1="32" y1="54" x2="32" y2="59" stroke-width="2"/>
+                            <line x1="5" y1="32" x2="10" y2="32" stroke-width="1.2" stroke="rgba(255,255,255,0.3)"/>
+                            <line x1="54" y1="32" x2="59" y2="32" stroke-width="2"/>
+                        </g>
+                        <g stroke="rgba(255,255,255,0.3)" stroke-linecap="round" stroke-width="1.2">
+                            <line x1="43.7" y1="8.9" x2="41.5" y2="12.7"/>
+                            <line x1="55.1" y1="20.3" x2="51.3" y2="22.5"/>
+                            <line x1="55.1" y1="43.7" x2="51.3" y2="41.5"/>
+                            <line x1="43.7" y1="55.1" x2="41.5" y2="51.3"/>
+                            <line x1="20.3" y1="55.1" x2="22.5" y2="51.3" stroke="rgba(255,255,255,0.15)"/>
+                            <line x1="8.9" y1="43.7" x2="12.7" y2="41.5" stroke="rgba(255,255,255,0.15)"/>
+                            <line x1="8.9" y1="20.3" x2="12.7" y2="22.5" stroke="rgba(255,255,255,0.15)"/>
+                            <line x1="20.3" y1="8.9" x2="22.5" y2="12.7"/>
+                        </g>
+                        <text x="32" y="37" text-anchor="middle" fill="rgba(93,173,226,0.45)" font-size="18" font-weight="300" letter-spacing="-0.5" font-family="proxima-nova-extra-wide, sans-serif">30</text>
+                        <line x1="32" y1="32" x2="32" y2="47" stroke="#5DADE2" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="32" y1="32" x2="32" y2="21" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="32" cy="32" r="2" fill="#5DADE2"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Trust Bar -->
+<section class="trust-bar">
+    <div class="container">
+        <div class="trust-glass">
+            <div class="trust-items">
+                <div class="trust-item">
+                    <span class="trust-number">5+</span>
+                    <span class="trust-label">{isEn ? 'years of experience' : 'лет опыта'}</span>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-number">30+</span>
+                    <span class="trust-label">{isEn ? 'private events' : 'частных мероприятий'}</span>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-number">100%</span>
+                    <span class="trust-label">{isEn ? 'privacy' : 'приватность'}</span>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-number">24/7</span>
+                    <span class="trust-label">{isEn ? 'support' : 'поддержка'}</span>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-number">10/10</span>
+                    <span class="trust-label">{isEn ? 'service' : 'сервис'}</span>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-number">max</span>
+                    <span class="trust-label">{isEn ? 'flexibility' : 'гибкость'}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

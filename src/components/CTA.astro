@@ -1,0 +1,38 @@
+---
+// src/components/CTA.astro
+const { lang = 'ru' } = Astro.props;
+const isEn = lang === 'en';
+---
+
+<section class="cta">
+    <!-- Видео фон для десктопа -->
+    <video autoplay muted loop playsinline preload="metadata" class="cta-video desktop" id="ctaVideoDesktop">
+        <source src="/forclients/oblikflow/assets/videos/final-shot-desktop.mp4" type="video/mp4">
+        {isEn ? 'Your browser does not support video.' : 'Ваш браузер не поддерживает видео.'}
+    </video>
+
+    <!-- Видео фон для мобильной версии -->
+    <video autoplay muted loop playsinline preload="none" class="cta-video mobile" id="ctaVideoMobile">
+        <source src="/forclients/oblikflow/assets/videos/final-shot-mobile.mp4" type="video/mp4">
+        {isEn ? 'Your browser does not support video.' : 'Ваш браузер не поддерживает видео.'}
+    </video>
+
+    <div class="container">
+        <div class="cta-content">
+            <h2>{isEn ? 'Ready to create an unforgettable event?' : 'Готовы создать незабываемое событие?'}</h2>
+            <p>{isEn ? 'Write to us — we respond fast, grasp the idea, deliver concepts' : 'Напишите нам - отвечаем быстро, улавливаем суть, предоставляем идеи'}</p>
+            <div class="cta-buttons">
+                <a href="https://t.me/tande_vertum" class="btn-glass btn-messenger">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0">
+                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 13.617l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.828.942z"/>
+                    </svg>
+                    Telegram
+                </a>
+                <a href="https://max.ru/+79091559192" target="_blank" class="btn-glass btn-messenger">
+                    <img src="/forclients/oblikflow/assets/icons/Max_logo-32x32.png" alt="Макс" width="16" height="16" style="flex-shrink:0;">
+                    Макс
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

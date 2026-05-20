@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Preloader from '../components/Preloader.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Capabilities from '../components/Capabilities.astro';
+import AllInclusive from '../components/AllInclusive.astro';
+import Tariffs from '../components/Tariffs.astro';
+import Cases from '../components/Cases.astro';
+import Process from '../components/Process.astro';
+import Guarantees from '../components/Guarantees.astro';
+import CTA from '../components/CTA.astro';
+import PersonalCalc from '../components/PersonalCalc.astro';
+import FooterAndModals from '../components/FooterAndModals.astro';
+
+import mainJs from '../scripts/main.js?raw';
+import dpJs   from '../scripts/datepicker.js?raw';
+
+import { getImage } from 'astro:assets';
+import moboBg from '../assets/images/packs/mobo_bg.JPG';
+import sptBg from '../assets/images/packs/quick_img_d2ab6821-00a.png';
+
+const optimizedMoboBg = await getImage({ src: moboBg, format: 'webp' });
+const optimizedSptBg = await getImage({ src: sptBg, format: 'webp' });
+
+import '../styles/global.css';
+---
+
+<Layout
+    title="ОБЛИК — Мероприятия на яхтах в Сочи | Аренда яхты для корпоратива, VIP-приёма, свадьбы"
+    description="Организация эксклюзивных мероприятий на яхтах в Сочи. Корпоративы, VIP-приёмы, приватные вечеринки и свадьбы на воде. Полный сервис под ключ: кейтеринг, живая музыка, трансфер. Абсолютная конфиденциальность."
+    lang="ru"
+    canonical="https://oblikflow.ru/"
+>
+    <Preloader />
+    <Header lang="ru" />
+    <Hero lang="ru" />
+    <Capabilities lang="ru" />
+    <AllInclusive lang="ru" />
+    <Tariffs lang="ru" />
+    <Cases lang="ru" />
+    <Process lang="ru" />
+    <Guarantees lang="ru" />
+    <CTA lang="ru" />
+    <PersonalCalc lang="ru" />
+    <FooterAndModals lang="ru" />
+
+    <style is:global>
+        body.popup-open {
+            position: fixed;
+            left: 0; right: 0;
+            top: var(--scroll-y, 0px);
+            overflow: hidden;
+        }
+    </style>
+
+    <script is:inline define:vars={{ moboBgSrc: optimizedMoboBg.src, sptBgSrc: optimizedSptBg.src }}>
+        window.optimizedTariffImages = {
+            mobo: moboBgSrc,
+            spt: sptBgSrc
+        };
+    </script>
+    <script is:inline set:html={dpJs} />
+    <script is:inline set:html={mainJs} />
+</Layout>
+
+

@@ -1,0 +1,66 @@
+---
+// src/components/Header.astro
+const { lang = 'ru' } = Astro.props;
+const isEn = lang === 'en';
+---
+<header id="header">
+    <div class="container">
+        <div class="header-container">
+            <a href={isEn ? '/en/' : '/'} class="logo">
+                <img src="/forclients/oblikflow/assets/icons/Oblik (w).svg" alt="ОБЛИК — логотип">
+            </a>
+            <nav id="navigation">
+                <a href="#capabilities" data-ru="Возможности" data-en="Services">{isEn ? 'Services' : 'Возможности'}</a>
+                <a href="#tariffs" data-ru="Форматы" data-en="Packages">{isEn ? 'Packages' : 'Форматы'}</a>
+                <a href="#cases" data-ru="Кейсы" data-en="Cases">{isEn ? 'Cases' : 'Кейсы'}</a>
+                <a href="#process" data-ru="Процесс" data-en="Process">{isEn ? 'Process' : 'Процесс'}</a>
+                <a href="#guarantees" data-ru="Гарантии" data-en="Guarantees">{isEn ? 'Guarantees' : 'Гарантии'}</a>
+                <button class="lang-globe" id="langToggle" onclick="toggleLang()" title="">
+                    <img class="globe-icon" src="/forclients/oblikflow/assets/icons/globus.svg" width="20" height="20" alt="язык">
+                    <span class="lang-label" id="langLabel">{isEn ? 'RU' : 'EN'}</span>
+                </button>
+                <a href="https://max.ru/+79091559192" target="_blank" class="btn-glass btn-messenger">
+                    <img src="/forclients/oblikflow/assets/icons/Max_logo-32x32.png" alt="Макс" width="16" height="16" style="flex-shrink:0;">
+                    Макс
+                </a>
+                <a href="https://t.me/tande_vertum" class="btn-glass btn-messenger">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0">
+                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 13.617l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.828.942z"/>
+                    </svg>
+                    Telegram
+                </a>
+            </nav>
+            <button class="burger" id="burger" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<script define:vars={{ isEn }}>
+// Инициализация видео (десктоп/мобайл)
+(function() {
+    function setupVideos() {
+        const isMobile = window.innerWidth <= 768;
+        ['heroVideoDesktop','heroVideoMobile','ctaVideoDesktop','ctaVideoMobile'].forEach(function(id) {
+            const v = document.getElementById(id);
+            if (!v) return;
+            const forMobile = id.indexOf('Mobile') !== -1;
+            if (forMobile === isMobile) {
+                if (v.preload === 'none') { v.preload = 'metadata'; v.load(); }
+                v.play().catch(function(){});
+            } else {
+                v.pause();
+                v.preload = 'none';
+            }
+        });
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setupVideos);
+    } else {
+        setupVideos();
+    }
+})();
+</script>
