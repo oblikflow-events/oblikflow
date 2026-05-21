@@ -80,7 +80,7 @@ function closePrivacy() {
 }
 
 // ── Tariff Data ───────────────────────────────────
-// (полный объект — идентично src/data/tariffs.js, но нужен inline для window-доступа)
+// (нужен inline для window-доступа из onclick-атрибутов)
 const tariffData = {
     mobo: {
         title: 'Мокрый борт', titleEn: 'Wet Deck',
@@ -180,6 +180,12 @@ const tariffData = {
         ]
     }
 };
+
+// ── Contact field listener handles (утечка памяти: снимаем перед переприсвоением) ──
+let _reqKeydownHandler = null;
+let _reqInputHandler   = null;
+let _pcKeydownHandler  = null;
+let _pcInputHandler    = null;
 
 // ── Lang ──────────────────────────────────────────
 let currentLang = document.documentElement.lang || 'ru';
@@ -402,18 +408,25 @@ function updateContactField() {
     const wrap    = document.getElementById('contactFieldWrap');
     const input   = document.getElementById('reqContact');
     const placeholders = { telegram: '@username или номер', whatsapp: '+7 (___) ___-__-__', max: '@username или номер', phone: '+7 (___) ___-__-__' };
+
+    // Снимаем старые обработчики перед переприсвоением
+    if (_reqKeydownHandler) { input.removeEventListener('keydown', _reqKeydownHandler); _reqKeydownHandler = null; }
+    if (_reqInputHandler)   { input.removeEventListener('input',   _reqInputHandler);   _reqInputHandler   = null; }
+
     if (channel) {
         wrap.style.display  = 'block';
         input.placeholder   = placeholders[channel] || '';
         input.value         = (channel === 'phone' || channel === 'whatsapp') ? '+' : '';
         input.focus();
         if (channel === 'phone' || channel === 'whatsapp') {
-            input.addEventListener('keydown', function guardPlus(e) {
+            _reqKeydownHandler = function(e) {
                 if ((e.key === 'Backspace' || e.key === 'Delete') && input.value === '+') e.preventDefault();
-            });
-            input.addEventListener('input', function() {
+            };
+            _reqInputHandler = function() {
                 if (!input.value.startsWith('+')) input.value = '+' + input.value.replace(/^\+*/, '');
-            });
+            };
+            input.addEventListener('keydown', _reqKeydownHandler);
+            input.addEventListener('input',   _reqInputHandler);
         }
     } else {
         wrap.style.display = 'none';
@@ -559,18 +572,25 @@ function updatePcContactField() {
     const wrap    = document.getElementById('pcContactFieldWrap');
     const input   = document.getElementById('pcContact');
     const placeholders = { telegram: '@username или номер', whatsapp: '+7 (___) ___-__-__', max: '@username или номер', phone: '+7 (___) ___-__-__' };
+
+    // Снимаем старые обработчики перед переприсвоением
+    if (_pcKeydownHandler) { input.removeEventListener('keydown', _pcKeydownHandler); _pcKeydownHandler = null; }
+    if (_pcInputHandler)   { input.removeEventListener('input',   _pcInputHandler);   _pcInputHandler   = null; }
+
     if (channel) {
         wrap.style.display  = 'block';
         input.placeholder   = placeholders[channel] || '';
         input.value         = (channel === 'phone' || channel === 'whatsapp') ? '+' : '';
         input.focus();
         if (channel === 'phone' || channel === 'whatsapp') {
-            input.addEventListener('keydown', function guardPlusPC(e) {
+            _pcKeydownHandler = function(e) {
                 if ((e.key === 'Backspace' || e.key === 'Delete') && input.value === '+') e.preventDefault();
-            });
-            input.addEventListener('input', function() {
+            };
+            _pcInputHandler = function() {
                 if (!input.value.startsWith('+')) input.value = '+' + input.value.replace(/^\+*/, '');
-            });
+            };
+            input.addEventListener('keydown', _pcKeydownHandler);
+            input.addEventListener('input',   _pcInputHandler);
         }
     } else {
         wrap.style.display = 'none';
@@ -652,28 +672,35 @@ document.addEventListener('DOMContentLoaded', function() {
     const navigation = document.getElementById('navigation');
 
     if (burger && navigation) {
+        function openMenu() {
+            const scrollY = window.scrollY;
+            document.body.dataset.menuScrollY = scrollY;
+            document.documentElement.style.setProperty('--menu-scroll-y', '-' + scrollY + 'px');
+            burger.classList.add('open');
+            navigation.classList.add('mobile-open');
+            document.body.classList.add('menu-open');
+        }
+        function closeMenu() {
+            const scrollY = parseInt(document.body.dataset.menuScrollY || '0');
+            burger.classList.remove('open');
+            navigation.classList.remove('mobile-open');
+            document.body.classList.remove('menu-open');
+            document.documentElement.style.removeProperty('--menu-scroll-y');
+            window.scrollTo({ top: scrollY, behavior: 'instant' });
+        }
+
         burger.addEventListener('click', function(e) {
             e.stopPropagation();
-            const isOpen = burger.classList.contains('open');
-            if (!isOpen) {
-                burger.classList.add('open');
-                navigation.classList.add('mobile-open');
-                document.body.classList.add('menu-open');
-            } else {
-                burger.classList.remove('open');
-                navigation.classList.remove('mobile-open');
-                document.body.classList.remove('menu-open');
-            }
+            burger.classList.contains('open') ? closeMenu() : openMenu();
         });
 
         document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
                 e.preventDefault();
-                burger.classList.remove('open');
-                navigation.classList.remove('mobile-open');
-                document.body.classList.remove('menu-open');
                 const target = document.querySelector(this.getAttribute('href'));
-                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                closeMenu();
+                // Небольшая задержка: ждём снятия position:fixed перед плавным скроллом
+                if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
             });
         });
     }

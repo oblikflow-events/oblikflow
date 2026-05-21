@@ -90,9 +90,9 @@ const options = isEn ? optionsEn : optionsRu;
 
         <p class="legal-text">
             {isEn ? 'By submitting you agree to our ' : 'Нажимая кнопку, вы соглашаетесь с '}
-            <a href="javascript:void(0)" class="legal-link" onclick="openPrivacy()">
+            <button type="button" class="legal-link" onclick="openPrivacy()">
                 {isEn ? 'personal data processing policy' : 'политикой обработки персональных данных'}
-            </a>
+            </button>
             {isEn ? '.' : ' в соответствии с Федеральным законом №152-ФЗ.'}
         </p>
     </div>
@@ -127,9 +127,9 @@ const options = isEn ? optionsEn : optionsRu;
         </button>
         <p class="legal-text">
             {isEn ? 'By submitting you agree to our ' : 'Отправляя форму, вы соглашаетесь с '}
-            <a href="javascript:void(0)" class="legal-link" onclick="openPrivacy()">
+            <button type="button" class="legal-link" onclick="openPrivacy()">
                 {isEn ? 'personal data processing policy' : 'политикой обработки персональных данных'}
-            </a>
+            </button>
             {isEn ? '.' : ' в соответствии с Федеральным законом №152-ФЗ.'}
         </p>
     </div>

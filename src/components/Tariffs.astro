@@ -129,9 +129,9 @@ const isEn = lang === 'en';
                     {isEn
                         ? 'By clicking "Submit request" you agree to our '
                         : 'Нажимая «Отправить заявку», вы соглашаетесь с '}
-                    <a href="javascript:void(0)" class="legal-link" onclick="openPrivacy()">
+                    <button type="button" class="legal-link" onclick="openPrivacy()">
                         {isEn ? 'personal data processing policy' : 'политикой обработки персональных данных'}
-                    </a>
+                    </button>
                     {isEn ? '.' : ' в соответствии с Федеральным законом №152-ФЗ.'}
                 </p>
             </div>
@@ -166,9 +166,9 @@ const isEn = lang === 'en';
         <button class="btn-primary" id="reqSubmit" onclick="submitRequest()" disabled>{isEn ? 'Send' : 'Отправить'}</button>
         <p class="legal-text">
             {isEn ? 'By submitting the form you agree to our ' : 'Отправляя форму, вы соглашаетесь с '}
-            <a href="javascript:void(0)" class="legal-link" onclick="openPrivacy()">
+            <button type="button" class="legal-link" onclick="openPrivacy()">
                 {isEn ? 'personal data processing policy' : 'политикой обработки персональных данных'}
-            </a>
+            </button>
             {isEn ? '.' : ' в соответствии с Федеральным законом №152-ФЗ.'}
         </p>
     </div>

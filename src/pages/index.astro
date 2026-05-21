@@ -45,15 +45,6 @@ import '../styles/global.css';
     <PersonalCalc lang="ru" />
     <FooterAndModals lang="ru" />
 
-    <style is:global>
-        body.popup-open {
-            position: fixed;
-            left: 0; right: 0;
-            top: var(--scroll-y, 0px);
-            overflow: hidden;
-        }
-    </style>
-
     <script is:inline define:vars={{ moboBgSrc: optimizedMoboBg.src, sptBgSrc: optimizedSptBg.src }}>
         window.optimizedTariffImages = {
             mobo: moboBgSrc,
