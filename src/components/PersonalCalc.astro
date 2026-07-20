@@ -87,50 +87,5 @@ const options = isEn ? optionsEn : optionsRu;
         <button class="btn-glass btn-wide" id="pcOrderBtn" onclick="pcOrderClick()" style="margin-bottom: 16px;">
             {isEn ? 'Proceed to contact' : 'Оставить заявку'}
         </button>
-
-        <p class="legal-text">
-            {isEn ? 'By submitting you agree to our ' : 'Нажимая кнопку, вы соглашаетесь с '}
-            <button type="button" class="legal-link" onclick="openPrivacy()">
-                {isEn ? 'personal data processing policy' : 'политикой обработки персональных данных'}
-            </button>
-            {isEn ? '.' : ' в соответствии с Федеральным законом №152-ФЗ.'}
-        </p>
-    </div>
-</div>
-
-<!-- Contact Sub-Popup -->
-<div class="contact-popup" id="contactPopup">
-    <div class="contact-popup-overlay" onclick="closeContactPopup()"></div>
-    <div class="contact-popup-content">
-        <button class="tariff-modal-close" onclick="closeContactPopup()">
-            <span style="display:block;width:16px;height:1px;background:white;transform:rotate(45deg) translate(3px,3px);border-radius:2px;"></span>
-            <span style="display:block;width:16px;height:1px;background:white;transform:rotate(-45deg) translate(3px,-3px);border-radius:2px;"></span>
-        </button>
-        <h4>{isEn ? 'How would you like to be contacted?' : 'Как Вам будет удобно связаться?'}</h4>
-        <div class="request-field">
-            <input type="text" id="pcName" placeholder={isEn ? 'Your name' : 'Ваше имя'} oninput="checkContactForm()">
-        </div>
-        <div class="request-field">
-            <select id="pcChannel" onchange="updatePcContactField()">
-                <option value="">{isEn ? 'Contact method' : 'Способ связи'}</option>
-                <option value="telegram">Telegram</option>
-                <option value="whatsapp">WhatsApp</option>
-                <option value="max">Макс</option>
-                <option value="phone">{isEn ? 'Phone number' : 'Номер телефона'}</option>
-            </select>
-        </div>
-        <div class="request-field" id="pcContactFieldWrap" style="display:none;">
-            <input type="text" id="pcContact" placeholder="" oninput="checkContactForm()">
-        </div>
-        <button class="btn-primary" id="pcSubmit" onclick="submitPersonalCalc()" disabled style="width:100%; margin-top:8px;">
-            {isEn ? 'Send' : 'Отправить'}
-        </button>
-        <p class="legal-text">
-            {isEn ? 'By submitting you agree to our ' : 'Отправляя форму, вы соглашаетесь с '}
-            <button type="button" class="legal-link" onclick="openPrivacy()">
-                {isEn ? 'personal data processing policy' : 'политикой обработки персональных данных'}
-            </button>
-            {isEn ? '.' : ' в соответствии с Федеральным законом №152-ФЗ.'}
-        </p>
     </div>
 </div>

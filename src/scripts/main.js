@@ -3,59 +3,14 @@
 // Перенесён из ver40_oblikflow_seo_upgraded_.html
 // ===================================================
 
-// ── Telegram Bot ──────────────────────────────────
-const TG_BOT_TOKEN = '8901594190:AAFeAAdW6BwRDKLW9AZA8C6ZWN7W6KaZg2Q';
-const TG_CHAT_ID   = '523731019';
+// ── Telegram контакт владельца (заявки уходят в личку) ──
+const TG_CONTACT = 'tande_vertum';
 
-function escapeMarkdown(str) {
-    if (!str) return '';
-    return String(str).replace(/[_*`\[]/g, '\\$&');
+function openTelegramWithText(text) {
+    const url = 'https://t.me/' + TG_CONTACT + '?text=' + encodeURIComponent(text);
+    const win = window.open(url, '_blank');
+    if (!win) window.location.href = url;
 }
-
-function formatContact(channel, contact) {
-    const trimmed = contact.trim();
-    if (channel === 'telegram' || channel === 'max') {
-        let username = trimmed;
-        if (!username.startsWith('@') && /[a-zA-Z]/.test(username)) {
-            username = '@' + username;
-        }
-        if (username.startsWith('@')) {
-            const cleanUser = username.substring(1);
-            return '[' + escapeMarkdown(username) + '](https://t.me/' + cleanUser + ')';
-        }
-    } else if (channel === 'whatsapp') {
-        const digits = trimmed.replace(/\D/g, '');
-        if (digits) {
-            return '[' + escapeMarkdown(trimmed) + '](https://wa.me/' + digits + ')';
-        }
-    }
-    return escapeMarkdown(trimmed);
-}
-
-async function sendToTelegram(text, parseMode) {
-    if (TG_BOT_TOKEN === 'ВСТАВЬ_ТОКЕН_БОТА' || TG_CHAT_ID === 'ВСТАВЬ_CHAT_ID') {
-        console.warn('Telegram bot не настроен!');
-        throw new Error('not_configured');
-    }
-    const payload = { chat_id: TG_CHAT_ID, text: text };
-    if (parseMode) {
-        payload.parse_mode = parseMode;
-    }
-    const res = await fetch('https://api.telegram.org/bot' + TG_BOT_TOKEN + '/sendMessage', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-    });
-    if (!res.ok) throw new Error('telegram_error');
-    const data = await res.json();
-    if (!data.ok) throw new Error('telegram_not_ok');
-}
-
-// ── Modals (success/error/privacy) ───────────────
-function showSuccessModal() { document.getElementById('successModal').classList.add('open'); }
-function closeSuccessModal() { document.getElementById('successModal').classList.remove('open'); }
-function showErrorModal() { document.getElementById('errorModal').classList.add('open'); }
-function closeErrorModal() { document.getElementById('errorModal').classList.remove('open'); }
 
 function openPopup() {
     const scrollY = window.scrollY;
@@ -68,15 +23,6 @@ function closePopup() {
     document.body.classList.remove('popup-open');
     document.documentElement.style.removeProperty('--scroll-y');
     window.scrollTo({ top: scrollY, behavior: 'instant' });
-}
-
-function openPrivacy() {
-    document.getElementById('privacyModal').classList.add('open');
-    openPopup();
-}
-function closePrivacy() {
-    document.getElementById('privacyModal').classList.remove('open');
-    closePopup();
 }
 
 // ── Tariff Data ───────────────────────────────────
@@ -180,12 +126,6 @@ const tariffData = {
         ]
     }
 };
-
-// ── Contact field listener handles (утечка памяти: снимаем перед переприсвоением) ──
-let _reqKeydownHandler = null;
-let _reqInputHandler   = null;
-let _pcKeydownHandler  = null;
-let _pcInputHandler    = null;
 
 // ── Lang ──────────────────────────────────────────
 let currentLang = document.documentElement.lang || 'ru';
@@ -387,79 +327,14 @@ function calcTotal() {
     document.getElementById('calcResult').textContent = total.toLocaleString('ru') + ' ₽';
 }
 
-// ── Request Form ──────────────────────────────────
-function openRequestForm() {
-    document.getElementById('requestPopup').classList.add('open');
-    openPopup();
-    document.getElementById('reqName').value    = '';
-    document.getElementById('reqChannel').value = '';
-    document.getElementById('reqContact').value = '';
-    document.getElementById('contactFieldWrap').style.display = 'none';
-    document.getElementById('reqSubmit').disabled = true;
-}
-
-function closeRequestForm() {
-    document.getElementById('requestPopup').classList.remove('open');
-    closePopup();
-}
-
-function updateContactField() {
-    const channel = document.getElementById('reqChannel').value;
-    const wrap    = document.getElementById('contactFieldWrap');
-    const input   = document.getElementById('reqContact');
-    const placeholders = { telegram: '@username или номер', whatsapp: '+7 (___) ___-__-__', max: '@username или номер', phone: '+7 (___) ___-__-__' };
-
-    // Снимаем старые обработчики перед переприсвоением
-    if (_reqKeydownHandler) { input.removeEventListener('keydown', _reqKeydownHandler); _reqKeydownHandler = null; }
-    if (_reqInputHandler)   { input.removeEventListener('input',   _reqInputHandler);   _reqInputHandler   = null; }
-
-    if (channel) {
-        wrap.style.display  = 'block';
-        input.placeholder   = placeholders[channel] || '';
-        input.value         = (channel === 'phone' || channel === 'whatsapp') ? '+' : '';
-        input.focus();
-        if (channel === 'phone' || channel === 'whatsapp') {
-            _reqKeydownHandler = function(e) {
-                if ((e.key === 'Backspace' || e.key === 'Delete') && input.value === '+') e.preventDefault();
-            };
-            _reqInputHandler = function() {
-                if (!input.value.startsWith('+')) input.value = '+' + input.value.replace(/^\+*/, '');
-            };
-            input.addEventListener('keydown', _reqKeydownHandler);
-            input.addEventListener('input',   _reqInputHandler);
-        }
-    } else {
-        wrap.style.display = 'none';
-    }
-    checkRequestForm();
-}
-
-function checkRequestForm() {
-    const name    = document.getElementById('reqName').value.trim();
-    const channel = document.getElementById('reqChannel').value;
-    const contact = document.getElementById('reqContact').value.trim();
-    document.getElementById('reqSubmit').disabled = !(name && channel && contact);
-}
-
-function toggleAskButtons(btn) {
-    const messengers = btn.nextElementSibling;
-    messengers.classList.toggle('open');
-    const isEn = currentLang === 'en';
-    btn.textContent = messengers.classList.contains('open')
-        ? (isEn ? 'Close ↑' : 'Закрыть ↑')
-        : (isEn ? 'Ask a question' : 'Задать вопрос');
-}
-
-function submitRequest() {
-    const name    = document.getElementById('reqName').value.trim();
-    const channel = document.getElementById('reqChannel').value;
-    const contact = document.getElementById('reqContact').value.trim();
+// ── Tariff Request ─────────────────────────────────
+function sendTariffRequest() {
     const isEnNow = currentLang === 'en';
-    const data    = tariffData[currentTariff];
-    const tariff  = isEnNow ? (data?.titleEn || data?.title || '') : (data?.title || '');
-    const total   = document.getElementById('calcResult').textContent;
-    const guests  = document.getElementById('guestCount').textContent;
-    const hours   = document.getElementById('hourCount').textContent;
+    const data   = tariffData[currentTariff];
+    const tariff = isEnNow ? (data?.titleEn || data?.title || '') : (data?.title || '');
+    const total  = document.getElementById('calcResult').textContent;
+    const guests = document.getElementById('guestCount').textContent;
+    const hours  = document.getElementById('hourCount').textContent;
 
     const selectedOpts = [];
     if (data && data.options) {
@@ -473,26 +348,30 @@ function submitRequest() {
     }
     const optionsLine = selectedOpts.length ? selectedOpts.join(', ') : (isEnNow ? 'none' : 'не выбраны');
 
-    const btn     = document.getElementById('reqSubmit');
-    btn.disabled  = true;
-    btn.textContent = isEnNow ? 'Sending...' : 'Отправляем...';
+    const text = isEnNow
+        ? '🛥 Yacht event request — OBLIK\n\n'
+          + 'Package: ' + tariff + '\n'
+          + 'Guests: ' + guests + '\n'
+          + 'Hours: ' + hours + '\n'
+          + 'Options: ' + optionsLine + '\n'
+          + 'Total: ' + total
+        : '🛥 Заявка с сайта — ОБЛИК\n\n'
+          + 'Формат: ' + tariff + '\n'
+          + 'Гостей: ' + guests + ' чел.\n'
+          + 'Часов: ' + hours + ' ч.\n'
+          + 'Опции: ' + optionsLine + '\n'
+          + 'Итого: ' + total;
 
-    const text = '📋 *ЗАЯВКА — ОБЛИК*\n\n'
-        + '👤 *Имя:* ' + escapeMarkdown(name) + '\n'
-        + '📞 *Связь:* ' + escapeMarkdown(channel) + ' — ' + formatContact(channel, contact) + '\n\n'
-        + '🛥 *Формат:* ' + escapeMarkdown(tariff) + '\n'
-        + '👥 *Гостей:* ' + escapeMarkdown(guests) + ' чел.\n'
-        + '⏱ *Часов:* ' + escapeMarkdown(hours) + ' ч.\n'
-        + '✨ *Опции:* ' + escapeMarkdown(optionsLine) + '\n'
-        + '💰 *Итого:* ' + escapeMarkdown(total);
+    openTelegramWithText(text);
+}
 
-    sendToTelegram(text, 'Markdown')
-        .then(() => { closeRequestForm(); showSuccessModal(); })
-        .catch(() => {
-            btn.disabled = false;
-            btn.textContent = isEnNow ? 'Submit request' : 'Отправить заявку';
-            showErrorModal();
-        });
+function toggleAskButtons(btn) {
+    const messengers = btn.nextElementSibling;
+    messengers.classList.toggle('open');
+    const isEn = currentLang === 'en';
+    btn.textContent = messengers.classList.contains('open')
+        ? (isEn ? 'Close ↑' : 'Закрыть ↑')
+        : (isEn ? 'Ask a question' : 'Задать вопрос');
 }
 
 // ── Personal Calc ─────────────────────────────────
@@ -539,7 +418,7 @@ function pcOrderClick() {
         }
         return;
     }
-    openContactPopup();
+    sendPersonalRequest();
 }
 
 function closePersonalCalc() {
@@ -552,88 +431,29 @@ function pcChangeGuests(delta) {
     document.getElementById('pcGuestCount').textContent = pcGuests;
 }
 
-function openContactPopup() {
-    document.getElementById('contactPopup').classList.add('open');
-    document.getElementById('pcName').value    = '';
-    document.getElementById('pcChannel').value = '';
-    document.getElementById('pcContact').value = '';
-    document.getElementById('pcContactFieldWrap').style.display = 'none';
-    document.getElementById('pcSubmit').disabled = true;
-    openPopup();
-}
-
-function closeContactPopup() {
-    document.getElementById('contactPopup').classList.remove('open');
-    closePopup();
-}
-
-function updatePcContactField() {
-    const channel = document.getElementById('pcChannel').value;
-    const wrap    = document.getElementById('pcContactFieldWrap');
-    const input   = document.getElementById('pcContact');
-    const placeholders = { telegram: '@username или номер', whatsapp: '+7 (___) ___-__-__', max: '@username или номер', phone: '+7 (___) ___-__-__' };
-
-    // Снимаем старые обработчики перед переприсвоением
-    if (_pcKeydownHandler) { input.removeEventListener('keydown', _pcKeydownHandler); _pcKeydownHandler = null; }
-    if (_pcInputHandler)   { input.removeEventListener('input',   _pcInputHandler);   _pcInputHandler   = null; }
-
-    if (channel) {
-        wrap.style.display  = 'block';
-        input.placeholder   = placeholders[channel] || '';
-        input.value         = (channel === 'phone' || channel === 'whatsapp') ? '+' : '';
-        input.focus();
-        if (channel === 'phone' || channel === 'whatsapp') {
-            _pcKeydownHandler = function(e) {
-                if ((e.key === 'Backspace' || e.key === 'Delete') && input.value === '+') e.preventDefault();
-            };
-            _pcInputHandler = function() {
-                if (!input.value.startsWith('+')) input.value = '+' + input.value.replace(/^\+*/, '');
-            };
-            input.addEventListener('keydown', _pcKeydownHandler);
-            input.addEventListener('input',   _pcInputHandler);
-        }
-    } else {
-        wrap.style.display = 'none';
-    }
-    checkContactForm();
-}
-
-function checkContactForm() {
-    const name    = document.getElementById('pcName').value.trim();
-    const channel = document.getElementById('pcChannel').value;
-    const contact = document.getElementById('pcContact').value.trim();
-    document.getElementById('pcSubmit').disabled = !(name && channel && contact);
-}
-
-function submitPersonalCalc() {
-    const name    = document.getElementById('pcName').value.trim();
-    const channel = document.getElementById('pcChannel').value;
-    const contact = document.getElementById('pcContact').value.trim();
-    const date    = document.getElementById('pcDate').value || 'не указана';
+function sendPersonalRequest() {
+    const isEnNow = currentLang === 'en';
+    const date    = document.getElementById('pcDate').value || (isEnNow ? 'not set' : 'не указана');
     const guests  = document.getElementById('pcGuestCount').textContent;
-    const hours   = document.getElementById('pcHours').options[document.getElementById('pcHours').selectedIndex].text;
+    const hoursSel = document.getElementById('pcHours');
+    const hours   = hoursSel.options[hoursSel.selectedIndex].text;
     const checkedOpts = [...document.querySelectorAll('.pc-options-grid input:checked')].map(i => i.value);
-    const options = checkedOpts.length ? checkedOpts.join(', ') : 'не выбраны';
+    const options = checkedOpts.length ? checkedOpts.join(', ') : (isEnNow ? 'none' : 'не выбраны');
 
-    const btn = document.getElementById('pcSubmit');
-    btn.disabled    = true;
-    btn.textContent = 'Отправляем...';
+    const text = isEnNow
+        ? '🎯 Personal quote — OBLIK\n\n'
+          + 'Date: ' + date + '\n'
+          + 'Guests: ' + guests + '\n'
+          + 'Time: ' + hours + '\n'
+          + 'Options: ' + options
+        : '🎯 Персональный расчёт — ОБЛИК\n\n'
+          + 'Дата: ' + date + '\n'
+          + 'Гостей: ' + guests + ' чел.\n'
+          + 'Время: ' + hours + '\n'
+          + 'Опции: ' + options;
 
-    const text = '🎯 *ПЕРСОНАЛЬНЫЙ РАСЧЁТ — ОБЛИК*\n\n'
-        + '👤 *Имя:* ' + escapeMarkdown(name) + '\n'
-        + '📞 *Связь:* ' + escapeMarkdown(channel) + ' — ' + formatContact(channel, contact) + '\n\n'
-        + '📅 *Дата:* ' + escapeMarkdown(date) + '\n'
-        + '👥 *Гостей:* ' + escapeMarkdown(guests) + ' чел.\n'
-        + '⏱ *Время:* ' + escapeMarkdown(hours) + '\n\n'
-        + '✨ *Опции:* ' + escapeMarkdown(options);
-
-    sendToTelegram(text, 'Markdown')
-        .then(() => { closeContactPopup(); closePersonalCalc(); showSuccessModal(); })
-        .catch(() => {
-            btn.disabled = false;
-            btn.textContent = 'Отправить';
-            showErrorModal();
-        });
+    openTelegramWithText(text);
+    closePersonalCalc();
 }
 
 // ── Close button fade ─────────────────────────────
@@ -649,7 +469,7 @@ function initCloseFade(btn) {
         fadeTimer = setTimeout(() => btn.classList.add('hidden-close'), 3000);
     }
     showClose();
-    const container = btn.closest('.tariff-modal-content, .personal-calc-popup-content, .contact-popup-content, .request-popup-content, .privacy-modal-content');
+    const container = btn.closest('.tariff-modal-content, .personal-calc-popup-content');
     if (container) {
         container.addEventListener('mousemove', (e) => {
             const rect = container.getBoundingClientRect();
@@ -782,7 +602,7 @@ document.addEventListener('DOMContentLoaded', function() {
         document.querySelectorAll('.btn-tooltip').forEach(function(span) {
             const parent = span.closest('.btn-with-tooltip, .btn-wide-wrap, button, a');
             if (!parent) return;
-            if (parent.closest('.personal-calc-popup, .contact-popup, .request-popup, .tariff-modal, [class*="popup"], [class*="modal"]')) return;
+            if (parent.closest('.personal-calc-popup, .tariff-modal, [class*="popup"], [class*="modal"]')) return;
             parent.addEventListener('mouseenter', function() {
                 currentText = span.textContent; tip.textContent = currentText; tip.classList.add('visible');
             });
@@ -791,7 +611,7 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
         document.querySelectorAll('.btn-wide-wrap').forEach(function(wrap) {
-            if (wrap.closest('.personal-calc-popup, .contact-popup, .request-popup, .tariff-modal, [class*="popup"], [class*="modal"]')) return;
+            if (wrap.closest('.personal-calc-popup, .tariff-modal, [class*="popup"], [class*="modal"]')) return;
             const span = wrap.querySelector('.btn-tooltip');
             if (!span) return;
             wrap.addEventListener('mouseenter', function() {

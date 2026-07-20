@@ -107,7 +107,7 @@ const isEn = lang === 'en';
                     <span id="calcResult">—</span>
                 </div>
                 <div class="calc-buttons">
-                    <button class="btn-primary btn-with-tooltip" onclick="openRequestForm()">
+                    <button class="btn-primary btn-with-tooltip" onclick="sendTariffRequest()">
                         <span class="btn-tooltip">{isEn ? 'We respond within 30 min' : 'Ответим в течение 30 мин'}</span>
                         {isEn ? 'Submit request' : 'Отправить заявку'}
                     </button>
@@ -125,51 +125,7 @@ const isEn = lang === 'en';
                         </div>
                     </div>
                 </div>
-                <p class="legal-text">
-                    {isEn
-                        ? 'By clicking "Submit request" you agree to our '
-                        : 'Нажимая «Отправить заявку», вы соглашаетесь с '}
-                    <button type="button" class="legal-link" onclick="openPrivacy()">
-                        {isEn ? 'personal data processing policy' : 'политикой обработки персональных данных'}
-                    </button>
-                    {isEn ? '.' : ' в соответствии с Федеральным законом №152-ФЗ.'}
-                </p>
             </div>
         </div>
-    </div>
-</div>
-
-<!-- Request Form Popup -->
-<div class="request-popup" id="requestPopup">
-    <div class="request-popup-overlay" onclick="closeRequestForm()"></div>
-    <div class="request-popup-content">
-        <button class="tariff-modal-close" onclick="closeRequestForm()">
-            <span style="display:block;width:16px;height:1px;background:white;transform:rotate(45deg) translate(3px,3px);border-radius:2px;"></span>
-            <span style="display:block;width:16px;height:1px;background:white;transform:rotate(-45deg) translate(3px,-3px);border-radius:2px;"></span>
-        </button>
-        <h4 class="request-popup-title">{isEn ? 'Submit request' : 'Отправить заявку'}</h4>
-        <div class="request-field">
-            <input type="text" id="reqName" placeholder={isEn ? 'Your name' : 'Ваше имя'} oninput="checkRequestForm()">
-        </div>
-        <div class="request-field">
-            <select id="reqChannel" onchange="updateContactField()">
-                <option value="">{isEn ? 'Contact method' : 'Способ связи'}</option>
-                <option value="telegram">Telegram</option>
-                <option value="whatsapp">WhatsApp</option>
-                <option value="max">Макс</option>
-                <option value="phone">{isEn ? 'Phone number' : 'Номер телефона'}</option>
-            </select>
-        </div>
-        <div class="request-field" id="contactFieldWrap" style="display:none;">
-            <input type="text" id="reqContact" placeholder="" oninput="checkRequestForm()">
-        </div>
-        <button class="btn-primary" id="reqSubmit" onclick="submitRequest()" disabled>{isEn ? 'Send' : 'Отправить'}</button>
-        <p class="legal-text">
-            {isEn ? 'By submitting the form you agree to our ' : 'Отправляя форму, вы соглашаетесь с '}
-            <button type="button" class="legal-link" onclick="openPrivacy()">
-                {isEn ? 'personal data processing policy' : 'политикой обработки персональных данных'}
-            </button>
-            {isEn ? '.' : ' в соответствии с Федеральным законом №152-ФЗ.'}
-        </p>
     </div>
 </div>
