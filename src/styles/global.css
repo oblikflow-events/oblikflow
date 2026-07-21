@@ -542,6 +542,7 @@ nav.mobile-open a { font-size: 20px; }
     .capabilities-desc { font-size: 11px; line-height: 1.4; color: rgba(255,255,255,0.65); }
     .features-grid { grid-template-columns: 1fr; gap: var(--spacing-md); }
     .process-steps { grid-template-columns: 1fr; }
+    .process-step::after { display: none; }
     .case-card { flex: 0 0 300px; }
     h2 { font-size: 28px; }
     .trust-number { font-size: 24px; }
