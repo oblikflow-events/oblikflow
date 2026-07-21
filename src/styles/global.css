@@ -206,6 +206,11 @@ nav a:hover::after { width: 100%; }
 .btn-wide-wrap:hover .btn-tooltip { opacity: 1; }
 .btn-tooltip { display: none; }
 
+.btn-tg-row { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.btn-tg-icon { flex-shrink: 0; }
+.tg-btn-col { flex: 1; display: flex; flex-direction: column; }
+.tg-hint { display: block; margin-top: 8px; font-size: 12px; font-weight: 300; color: var(--white-30); text-align: center; line-height: 1.4; }
+
 /* ── Lang Toggle ─────────────────────────────────── */
 .lang-globe {
     background: none; border: none; color: var(--white-60); padding: 4px; cursor: pointer;
